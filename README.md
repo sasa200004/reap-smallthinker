@@ -103,6 +103,22 @@ The SmallThinker integration adds:
 - a SmallThinker-like unit test that verifies full-router expert selection works
   for both standard and layerwise observers.
 
+#### Runtime compatibility
+
+SmallThinker checkpoints use Hugging Face custom modeling code. That code
+expects newer Transformers cache and masking APIs such as `HybridCache`,
+`StaticCache`, and `transformers.masking_utils`. If a notebook environment such
+as Google Colab fails while importing `modeling_smallthinker.py` with an error
+like `cannot import name 'HybridCache' from 'transformers.cache_utils'`, upgrade
+Transformers and restart the Python runtime before loading the model:
+
+```bash
+pip install -U "transformers>=4.55.0" "accelerate>=1.7.0" safetensors
+```
+
+GGUF runtimes can still work in older Python environments because they do not
+execute the Hugging Face `modeling_smallthinker.py` custom code path.
+
 The companion files under `subarticles/smallthinker-reap-pruning/` document the
 experiment plan and provide PowerShell command templates for observer-only,
 pruning, and multilingual smoke evaluation runs. Generated logs, model artifacts,
